@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Patient Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                <span>Find a Doctor</span>
+                {% if specializations %}
+                <form method="get" class="d-flex gap-2">
+                    <select name="specialization" class="form-select form-select-sm" style="width: auto;">
+                        <option value="">All Specializations</option>
+                        {% for s in specializations %}
+                        <option value="{{ s }}" {% if request.GET.specialization == s %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+                </form>
+                {% endif %}
+            </div>
+            <div class="card-body p-0">
+                {% if doctors %}
+                <div class="list-group list-group-flush">
+                    {% for doctor in doctors %}
+                    <a href="{% url 'bookings:doctor_availability' doctor.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>Dr. {{ doctor.name }}</strong>
+                            {% if doctor.doctor_profile.specialization %}
+                            <span class="text-muted ms-2">— {{ doctor.doctor_profile.specialization }}</span>
+                            {% endif %}
+                        </div>
+                        <span class="badge bg-primary">Book</span>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="p-4 mb-0 text-muted">No doctors match your filter.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">Upcoming Appointments</div>
+            <div class="card-body p-0">
+                {% if my_bookings %}
+                <ul class="list-group list-group-flush">
+                    {% for b in my_bookings %}
+                    <li class="list-group-item">
+                        <strong>Dr. {{ b.doctor.name }}</strong><br>
+                        <small>{{ b.slot.date }} {{ b.slot.start_time|time:"H:i" }}-{{ b.slot.end_time|time:"H:i" }}</small>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="p-4 mb-0 text-muted">No upcoming appointments.</p>
+                {% endif %}
+                <div class="card-footer bg-transparent">
+                    <a href="{% url 'bookings:booking_list' %}">View all bookings</a>
+                </div>
+            </div>
+        </div>
+        <div class="card mt-3">
+            <div class="card-header">Past Visits</div>
+            <div class="card-body p-0">
+                {% if past_bookings %}
+                <ul class="list-group list-group-flush">
+                    {% for b in past_bookings %}
+                    <li class="list-group-item">
+                        Dr. {{ b.doctor.name }} — {{ b.slot.date|date:"M d, Y" }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="p-4 mb-0 text-muted">No past visits.</p>
+                {% endif %}
+                <div class="card-footer bg-transparent">
+                    <a href="{% url 'medical_records:patient_medical_history' %}">Medical History</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Doctor Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Appointments Today</p>
+                <h4 class="mb-0">{{ appointments_today }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Total Patients</p>
+                <h4 class="mb-0">{{ total_patients }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Upcoming</p>
+                <h4 class="mb-0">{{ upcoming_bookings|length }}</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Quick Actions</span>
+            </div>
+            <div class="card-body">
+                <a href="{% url 'doctors:slot_create' %}" class="btn btn-primary me-2">Create Slot</a>
+                <a href="{% url 'doctors:slot_list' %}" class="btn btn-outline-primary me-2">Manage Slots</a>
+                <a href="{% url 'medical_records:doctor_patient_list' %}" class="btn btn-outline-secondary">View Patients</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">Today's Appointments</div>
+            <div class="card-body p-0">
+                {% if today_bookings %}
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>Patient</th><th>Time</th></tr></thead>
+                    <tbody>
+                        {% for b in today_bookings %}
+                        <tr>
+                            <td><a href="{% url 'medical_records:patient_records_list' patient_id=b.patient.id %}">{{ b.patient.name }}</a></td>
+                            <td>{{ b.slot.start_time|time:"H:i" }} - {{ b.slot.end_time|time:"H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="p-3 mb-0 text-muted">No appointments today.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">Upcoming Appointments</div>
+            <div class="card-body p-0">
+                {% if upcoming_bookings %}
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>Patient</th><th>Date</th><th>Time</th></tr></thead>
+                    <tbody>
+                        {% for b in upcoming_bookings %}
+                        <tr>
+                            <td>{{ b.patient.name }}</td>
+                            <td>{{ b.slot.date }}</td>
+                            <td>{{ b.slot.start_time|time:"H:i" }}-{{ b.slot.end_time|time:"H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="p-3 mb-0 text-muted">No upcoming appointments.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

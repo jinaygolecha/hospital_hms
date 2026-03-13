@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+{% block title %}{% if record %}Edit{% else %}Add{% endif %} Medical Record{% endblock %}
+{% block content %}
+<h2>{% if record %}Edit{% else %}Add{% endif %} Medical Record{% if patient %} - {{ patient.name }}{% endif %}</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% bootstrap_button "Save" button_type="submit" button_class="btn-primary" %}
+    <a href="{% url 'medical_records:patient_records_list' patient_id=patient.id %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

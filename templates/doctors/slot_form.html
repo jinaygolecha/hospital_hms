@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+{% block title %}{% if slot %}Edit{% else %}Create{% endif %} Slot{% endblock %}
+{% block content %}
+<h2>{% if slot %}Edit{% else %}Create{% endif %} Availability Slot</h2>
+<form method="post">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% bootstrap_button "Save" button_type="submit" button_class="btn-primary" %}
+    <a href="{% url 'doctors:slot_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

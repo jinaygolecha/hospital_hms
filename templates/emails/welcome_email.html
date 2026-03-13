@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #0d6efd; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+        .content { padding: 24px; background: #f8f9fa; border: 1px solid #dee2e6; border-top: none; border-radius: 0 0 8px 8px; }
+        .footer { margin-top: 24px; font-size: 12px; color: #6c757d; }
+    </style>
+</head>
+<body>
+    <div class="header"><h2>{{ hospital_name }}</h2></div>
+    <div class="content">
+        <h3>Welcome, {{ name }}!</h3>
+        <p>Thank you for signing up. Your account has been created successfully.</p>
+        <p>You can now book appointments with our doctors and manage your health records.</p>
+        <p>If you have any questions, please contact us.</p>
+        <div class="footer">
+            <p>Best regards,<br>{{ hospital_name }} Team</p>
+        </div>
+    </div>
+</body>
+</html>

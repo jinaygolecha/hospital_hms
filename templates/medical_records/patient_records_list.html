@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Records - {{ patient.name }}{% endblock %}
+{% block content %}
+<h2>Medical Records - {{ patient.name }}</h2>
+<p><a href="{% url 'medical_records:record_create' patient_id=patient.id %}" class="btn btn-primary">Add Record</a></p>
+{% if records %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Visit Date</th>
+            <th>Diagnosis</th>
+            <th>Notes</th>
+            <th>Prescription</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.visit_date|date:"M d, Y H:i" }}</td>
+            <td>{{ r.diagnosis|truncatewords:15 }}</td>
+            <td>{{ r.notes|truncatewords:15 }}</td>
+            <td>{% if r.prescription %}<a href="{{ r.prescription.url }}" target="_blank">View</a>{% else %}-{% endif %}</td>
+            <td><a href="{% url 'medical_records:record_edit' pk=r.pk %}" class="btn btn-sm btn-outline-primary">Edit</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">No medical records yet.</p>
+{% endif %}
+<p class="mt-3"><a href="{% url 'medical_records:doctor_patient_list' %}">← Back to Patients</a></p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<h2>Confirm Booking</h2>
+<p>You are booking an appointment with <strong>Dr. {{ slot.doctor.name }}</strong></p>
+<p><strong>Date:</strong> {{ slot.date }} | <strong>Time:</strong> {{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</p>
+<form method="post">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% bootstrap_button "Confirm Booking" button_type="submit" button_class="btn-primary" %}
+    <a href="{% url 'bookings:doctor_availability' slot.doctor.id %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

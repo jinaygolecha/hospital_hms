@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="py-5 text-center bg-white rounded-3 shadow-sm mb-4">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold mb-3">HMS Hospital</h1>
+        <p class="lead text-muted mb-4">Your trusted healthcare partner. Book appointments with expert doctors, manage your health records, and receive care when you need it.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'accounts:signup' %}?role=patient" class="btn btn-primary btn-lg px-4">Book an Appointment</a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary btn-lg px-4">Login</a>
+        </div>
+    </div>
+</section>
+
+<section class="py-4 mb-4">
+    <h3 class="text-center mb-4">Why Choose HMS</h3>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 stat-card">
+                <div class="card-body">
+                    <h5 class="card-title">Expert Doctors</h5>
+                    <p class="card-text text-muted">Consult with qualified specialists across cardiology, dermatology, pediatrics, and more.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 stat-card">
+                <div class="card-body">
+                    <h5 class="card-title">Easy Booking</h5>
+                    <p class="card-text text-muted">Book appointments 24/7. Choose your doctor, pick a slot, and get instant confirmation.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 stat-card">
+                <div class="card-body">
+                    <h5 class="card-title">Digital Records</h5>
+                    <p class="card-text text-muted">Access your medical history and prescriptions anytime, anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-4 mb-4 bg-light rounded-3 p-4">
+    <h3 class="text-center mb-4">What Our Patients Say</h3>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <p class="fst-italic">"Quick booking and friendly doctors. Highly recommended!"</p>
+                    <small class="text-muted">— Patient</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <p class="fst-italic">"The online system saves me so much time. Very convenient."</p>
+                    <small class="text-muted">— Patient</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <p class="fst-italic">"Professional care and easy appointment management."</p>
+                    <small class="text-muted">— Patient</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-4 text-center">
+    <p class="mb-2">Are you a doctor? Join our platform.</p>
+    <a href="{% url 'accounts:signup' %}" class="btn btn-outline-secondary">Sign Up as Doctor</a>
+</section>
+{% endblock %}

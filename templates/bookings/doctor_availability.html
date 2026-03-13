@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Dr. {{ doctor.name }} - Availability{% endblock %}
+{% block content %}
+<h2>Dr. {{ doctor.name }} - Available Slots</h2>
+<p><a href="{% url 'bookings:patient_dashboard' %}" class="btn btn-outline-secondary">← Back to Doctors</a></p>
+{% if slots %}
+<div class="row">
+    {% for slot in slots %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <p class="mb-1"><strong>{{ slot.date }}</strong></p>
+                <p class="mb-2">{{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</p>
+                <a href="{% url 'bookings:book_appointment' slot.id %}" class="btn btn-primary btn-sm">Book</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No available slots for this doctor.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}My Medical History{% endblock %}
+{% block content %}
+<h2>My Medical History</h2>
+{% if records %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Doctor</th>
+            <th>Diagnosis</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.visit_date|date:"M d, Y" }}</td>
+            <td>Dr. {{ r.doctor.name }}</td>
+            <td>{{ r.diagnosis|default:"-" }}</td>
+            <td>{{ r.notes|truncatewords:20|default:"-" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">No medical records yet.</p>
+{% endif %}
+<p class="mt-3"><a href="{% url 'bookings:patient_dashboard' %}">← Back to Dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,26 @@
+service: hms-email-service
+
+provider:
+  name: aws
+  runtime: python3.11
+  stage: dev
+  region: us-east-1
+  environment:
+    GMAIL_USER: ${env:GMAIL_USER, ''}
+    GMAIL_PASSWORD: ${env:GMAIL_PASSWORD, ''}
+
+plugins:
+  - serverless-offline
+
+functions:
+  send_email:
+    handler: handler.send_email
+    events:
+      - http:
+          path: send_email
+          method: post
+          cors: true
+
+custom:
+  serverless-offline:
+    httpPort: 3000

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+{% block title %}My Availability Slots{% endblock %}
+{% block content %}
+<h2>My Availability Slots</h2>
+<p><a href="{% url 'doctors:slot_create' %}" class="btn btn-primary">Create New Slot</a></p>
+{% if slots %}
+<table class="table table-striped">
+    <thead>
+        <tr><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for slot in slots %}
+        <tr>
+            <td>{{ slot.date }}</td>
+            <td>{{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</td>
+            <td>
+                {% if slot.is_booked %}<span class="badge bg-success">Booked</span>
+                {% else %}<span class="badge bg-secondary">Available</span>{% endif %}
+            </td>
+            <td>
+                {% if not slot.is_booked %}
+                <a href="{% url 'doctors:slot_edit' slot.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a href="{% url 'doctors:slot_delete' slot.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                {% else %}-{% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% if page_obj %}
+<nav><ul class="pagination">{% bootstrap_pagination page_obj %}</ul></nav>
+{% endif %}
+{% else %}
+<p class="text-muted">No slots yet. <a href="{% url 'doctors:slot_create' %}">Create one</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+{% block content %}
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <p class="text-muted mb-1">Total Doctors</p>
+                <h4>{{ total_doctors }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <p class="text-muted mb-1">Total Patients</p>
+                <h4>{{ total_patients }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <p class="text-muted mb-1">Confirmed Bookings</p>
+                <h4>{{ total_bookings }}</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-header">Appointments (Last 14 Days)</div>
+            <div class="card-body">
+                <canvas id="appointmentsChart" height="120"></canvas>
+                <script>
+                    new Chart(document.getElementById('appointmentsChart'), {
+                        type: 'bar',
+                        data: {
+                            labels: [{% for a in appointments_per_day %}'{{ a.date|date:"M d" }}'{% if not forloop.last %}, {% endif %}{% endfor %}],
+                            datasets: [{
+                                label: 'Appointments',
+                                data: [{% for a in appointments_per_day %}{{ a.count }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+                                backgroundColor: 'rgba(13, 110, 253, 0.7)'
+                            }]
+                        },
+                        options: { responsive: true, scales: { y: { beginAtZero: true } } }
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-header">Doctor Activity</div>
+            <div class="card-body p-0">
+                {% if doctor_activity %}
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Doctor</th><th>Bookings</th></tr></thead>
+                    <tbody>
+                        {% for d in doctor_activity %}
+                        <tr><td>Dr. {{ d.name }}</td><td>{{ d.booking_count }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="p-3 mb-0 text-muted">No data.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<p><a href="/admin/">Open Django Admin</a></p>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<h2>My Bookings</h2>
+{% if bookings %}
+<table class="table table-striped">
+    <thead>
+        <tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>Dr. {{ b.doctor.name }}</td>
+            <td>{{ b.slot.date }}</td>
+            <td>{{ b.slot.start_time|time:"H:i" }} - {{ b.slot.end_time|time:"H:i" }}</td>
+            <td><span class="badge bg-secondary">{{ b.get_status_display }}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% if page_obj %}
+<nav><ul class="pagination">{% bootstrap_pagination page_obj %}</ul></nav>
+{% endif %}
+{% else %}
+<p class="text-muted">No bookings yet.</p>
+{% endif %}
+<p><a href="{% url 'bookings:patient_dashboard' %}">← Back to Dashboard</a></p>
+{% endblock %}
